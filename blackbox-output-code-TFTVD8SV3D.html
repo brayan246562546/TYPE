@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Minimarket - Para Nuevos Trabajadores</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Simple JavaScript for making prices editable
+        document.addEventListener('DOMContentLoaded', function() {
+            // Make all prices editable
+            const prices = document.querySelectorAll('.price');
+            prices.forEach(price => {
+                price.addEventListener('click', function() {
+                    const currentText = this.textContent;
+                    const input = document.createElement('input');
+                    input.value = currentText.replace('Bs.', '').trim();
+                    input.className = 'w-20 text-center border border-gray-300 rounded px-1';
+                    this.replaceWith(input);
+                    input.focus();
+                    input.select();
+
+                    input.addEventListener('blur', function() {
+                        const newPrice = this.value;
+                        const newPriceElement = document.createElement('span');
+                        newPriceElement.textContent = `Bs. ${newPrice}`;
+                        newPriceElement.className = 'price text-green-600 font-bold cursor-pointer';
+                        this.replaceWith(newPriceElement);
+                    });
+
+                    input.addEventListener('keypress', function(e) {
+                        if (e.key === 'Enter') {
+                            input.blur();
+                        }
+                    });
+                });
+            });
+
+            // Search functionality
+            const searchInput = document.getElementById('search');
+            searchInput.addEventListener('input', function() {
+                const query = this.value.toLowerCase();
+                const products = document.querySelectorAll('.product-card');
+                products.forEach(card => {
+                    const name = card.querySelector('.product-name').textContent.toLowerCase();
+                    const category = card.dataset.category.toLowerCase();
+                    if (name.includes(query) || category.includes(query)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+
+            // Category filter
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            categoryButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const category = this.dataset.category;
+                    const products = document.querySelectorAll('.product-card');
+                    products.forEach(card => {
+                        if (category === 'all' || card.dataset.category === category) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- Header -->
+    <header class="bg-blue-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <h1 class="text-3xl font-bold mb-4 md:mb-0">Catálogo Minimarket</h1>
+                <p class="text-sm">Guía para Nuevos Trabajadores - Similar al Tambo</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search and Filters -->
+    <section class="bg-white shadow py-4">
+        <div class="container mx-auto px-4">
+            <input type="text" id="search" placeholder="Buscar productos..." class="w-full md:w-1/2 p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <div class="mt-4 flex flex-wrap gap-2">
+                <button class="category-btn bg-gray-200 px-4 py-2 rounded hover:bg-gray-300" data-category="all">Todos</button>
+                <button class="category-btn bg-gray-200 px-4 py-2 rounded hover:bg-gray-300" data-category="lacteos">Lácteos</button>
+                <button class="category-btn bg-gray-200 px-4 py-2 rounded hover:bg-gray-300" data-category="panaderia">Panadería</button>
+                <button class="category-btn bg-gray-200 px-4 py-2 rounded hover:bg-gray-300" data-category="bebidas">Bebidas</button>
+                <button class="category-btn bg-gray-200 px-4 py-2 rounded hover:bg-gray-300" data-category="aseo">Aseo</button>
+                <button class="category-btn bg-gray-200 px-4 py-2 rounded hover:bg-gray-300" data-category="despensa">Despensa</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Grid -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Producto 1 -->
+            <div class="product-card bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow" data-category="lacteos">
+                <img src="https://placehold.co/300x200/4A90E2/FFFFFF?text=Leche+Bolivia" alt="Paquete de leche fresca de marca Bolivia en envase Tetra Pak blanco y azul, con vista frontal y respaldo sobre estante de tienda" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="product-name text-xl font-semibold mb-2">Leche Evaporada Bolivia</h3>
+                    <p class="text-gray-600 mb-2">Leche evaporada ideal para preparar bebidas o postres, con alto contenido de calcio.</p>
+                    <span class="price text-green-600 font-bold cursor-pointer">Bs. 12</span>
+                </div>
+            </div>
+
+            <!-- Producto 2 -->
+            <div class="product-card bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow" data-category="panaderia">
+                <img src="https://placehold.co/300x200/F39C12/FFFFFF?text=Pan+Mexicano" alt="Pan redondo mexicano de masa crujiente y dorada, espolvoreado con semillas de ajonjolí, colocado en bandeja de horno" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="product-name text-xl font-semibold mb-2">Pan Mexicano</h3>
+                    <p class="text-gray-600 mb-2">Pan suave y esponjoso, perfecto acompañado con café o para sándwiches ligeros.</p>
+                    <span class="price text-green-600 font-bold cursor-pointer">Bs. 8</span>
+                </div>
+            </div>
+
+            <!-- Producto 3 -->
+            <div class="product-card bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow" data-category="bebidas">
+                <img src="https://placehold.co/300x200/E74C3C/FFFFFF?text=Gaseosa+Coca+Cola" alt="Lata de gaseosa Coca Cola roja y plateada, con burbujas doradas saliendo del líquido marrón oscuro, en perspectiva 3D" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="product-name text-xl font-semibold mb-2">Coca Cola 2L</h3>
+                    <p class="text-gray-600 mb-2">Refresco carbonatado clásico, ideal para refrescar en cualquier momento del día.</p>
+                    <span class="price text-green-600 font-bold cursor-pointer">Bs. 15</span>
+                </div>
+            </div>
+
+            <!-- Producto 4 -->
+            <div class="product-card bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow" data-category="aseo">
+                <img src="https://placehold.co/300x200/9B59B6/FFFFFF?text=Jabon+Lux" alt="Barra de jabón en aroma de rosas Lux rosa con envase translúcido, mostrando esponjosidad y frescura en superficie" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="product-name text-xl font-semibold mb-2">Jabón Lux</h3>
+                    <p class="text-gray-600 mb-2">Jabón corporal aromático que deja la piel suave y perfumada después del baño.</p>
+                    <span class="price text-green-600 font-bold cursor-pointer">Bs. 7</span>
+                </div>
+            </div>
+
+            <!-- Producto 5 -->
+            <div class="product-card bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow" data-category="despensa">
+                <img src="https://placehold.co/300x200/2ECC71/FFFFFF?text=Arroz+Primor" alt="Bolsa blanca de arroz grano largo Primor, con sello verde y detallado nutricional, colocado en estante de supermercado" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="product-name text-xl font-semibold mb-2">Arroz Primor 1kg</h3>
+                    <p class="text-gray-600 mb-2">Arroz blanco de grano largo, esencial en la cocina boliviana para acompañar platos diarios.</p>
+                    <span class="price text-green-600 font-bold cursor-pointer">Bs. 10</span>
+                </div>
+            </div>
+
+            <!-- Producto 6 -->
+            <div class="product-card bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow" data-category="lacteos">
+                <img src="https://placehold.co/300x200/F1C40F/FFFFFF?text=Yogurt+Glaciares" alt="Tarrina blanca de yogurt natural con cubos de frutas rojas y verdes, etiqueta azul de Glaciares, con gotas de humedad" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="product-name text-xl font-semibold mb-2">Yogurt Glaciares</h3>
+                    <p class="text-gray-600 mb-2">Yogurt cremoso con trozos de frutas, fuente de calcio y probióticos para el día a día.</p>
+                    <span class="price text-green-600 font-bold cursor-pointer">Bs. 9</span>
+                </div>
+            </div>
+
+            <!-- Producto 7 -->
+            <div class="product-card bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow" data-category="panaderia">
+                <img src="https://placehold.co/300x200/E67E22/FFFFFF?text=Torta+Mil+Hojas" alt="Torta mil hojas glaseada con capas doradas y relleno blanco de crema, en plato de cerámica con fruta decorativa" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="product-name text-xl font-semibold mb-2">Torta Mil Hojas</h3>
+                    <p class="text-gray-600 mb-2">Postre criollo con múltiples capas crocantes, perfecto para celebraciones o meriendas.</p>
+                    <span class="price text-green-600 font-bold cursor-pointer">Bs. 25</span>
+                </div>
+            </div>
+
+            <!-- Producto 8 -->
+            <div class="product-card bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow" data-category="bebidas">
+                <img src="https://placehold.co/300x200/34495E/FFFFFF?text=Jugo+Injundia" alt="Botella amarilla de jugo refresco Injundia con etiqueta azul, mostrando líquido amarillo burbujeante y condensación" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="product-name text-xl font-semibold mb-2">Jugo Injundia Naranja</h3>
+                    <p class="text-gray-600 mb-2">Jugo natural de naranja fresca, refrescante y sin conservantes añadidos.</p>
+                    <span class="price text-green-600 font-bold cursor-pointer">Bs. 11</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-blue-600 text-white py-4 mt-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>Catálogo Minimarket - Entrenamiento para Nuevos Trabajadores | Desarrollado Similar al Estilo Tambo</p>
+        </div>
+    </footer>
+</body>
+</html>
+</content>
+</create_file>
